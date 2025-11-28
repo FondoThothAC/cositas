@@ -7,23 +7,23 @@ import {
   // Assume getAuth and app are initialized elsewhere
 } from 'firebase/auth';
 
-/** Initiate anonymous sign-in (non-blocking). */
+/** Iniciar inicio de sesión anónimo (no bloqueante). */
 export function initiateAnonymousSignIn(authInstance: Auth): void {
-  // CRITICAL: Call signInAnonymously directly. Do NOT use 'await signInAnonymously(...)'.
+  // CRÍTICO: Llamar a signInAnonymously directamente. NO usar 'await signInAnonymously(...)'.
   signInAnonymously(authInstance);
-  // Code continues immediately. Auth state change is handled by onAuthStateChanged listener.
+  // El código continúa inmediatamente. El cambio de estado de Auth es manejado por el listener onAuthStateChanged.
 }
 
-/** Initiate email/password sign-up (non-blocking). */
+/** Iniciar registro con email/contraseña (no bloqueante). */
 export function initiateEmailSignUp(authInstance: Auth, email: string, password: string): void {
-  // CRITICAL: Call createUserWithEmailAndPassword directly. Do NOT use 'await createUserWithEmailAndPassword(...)'.
+  // CRÍTICO: Llamar a createUserWithEmailAndPassword directamente. NO usar 'await createUserWithEmailAndPassword(...)'.
   createUserWithEmailAndPassword(authInstance, email, password);
-  // Code continues immediately. Auth state change is handled by onAuthStateChanged listener.
+  // El código continúa inmediatamente. El cambio de estado de Auth es manejado por el listener onAuthStateChanged.
 }
 
-/** Initiate email/password sign-in (non-blocking). */
+/** Iniciar inicio de sesión con email/contraseña (no bloqueante). */
 export function initiateEmailSignIn(authInstance: Auth, email: string, password: string): void {
-  // CRITICAL: Call signInWithEmailAndPassword directly. Do NOT use 'await signInWithEmailAndPassword(...)'.
+  // CRÍTICO: Llamar a signInWithEmailAndPassword directamente. NO usar 'await signInWithEmailAndPassword(...)'.
   signInWithEmailAndPassword(authInstance, email, password);
-  // Code continues immediately. Auth state change is handled by onAuthStateChanged listener.
+  // El código continúa inmediatamente. El cambio de estado de Auth es manejado por el listener onAuthStateChanged.
 }

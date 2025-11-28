@@ -29,9 +29,9 @@ export function PaymentForm({ amount, onBack }: PaymentFormProps) {
       setError(null);
       try {
         console.log(`Simulating creation of PaymentIntent for $${amount} MXN.`);
-        
-        // This is a FAKE client secret. Stripe's frontend will detect this and show an error,
-        // which is the expected behavior until we connect a real backend.
+
+        // Este es un client secret FALSO. El frontend de Stripe detectará esto y mostrará un error,
+        // lo cual es el comportamiento esperado hasta que conectemos un backend real.
         const fakeClientSecret = `pi_3P..._secret_FAKE_SECRET_${Date.now()}`;
         setClientSecret(fakeClientSecret);
 
@@ -41,14 +41,14 @@ export function PaymentForm({ amount, onBack }: PaymentFormProps) {
         setIsLoading(false);
       }
     };
-    
+
     createPaymentIntent();
   }, [amount]);
 
   const appearance = {
     theme: 'stripe',
   };
-  
+
   const options = {
     clientSecret,
     appearance,
@@ -56,16 +56,16 @@ export function PaymentForm({ amount, onBack }: PaymentFormProps) {
 
   if (isLoading) {
     return (
-        <div className="space-y-4">
-            <Skeleton className="h-10 w-full" />
-            <Skeleton className="h-20 w-full" />
-            <Skeleton className="h-10 w-full" />
-        </div>
+      <div className="space-y-4">
+        <Skeleton className="h-10 w-full" />
+        <Skeleton className="h-20 w-full" />
+        <Skeleton className="h-10 w-full" />
+      </div>
     );
   }
 
   if (error || !process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY) {
-     return (
+    return (
       <Alert variant="destructive">
         <Terminal className="h-4 w-4" />
         <AlertTitle>Error de Configuración de Stripe</AlertTitle>
@@ -76,7 +76,7 @@ export function PaymentForm({ amount, onBack }: PaymentFormProps) {
     );
   }
 
-  // Only render the Elements provider if the clientSecret is available
+  // Solo renderizar el proveedor de Elements si el clientSecret está disponible
   if (!clientSecret) {
     return (
       <Alert variant="destructive">

@@ -19,26 +19,26 @@ interface PaymentDetails {
 }
 
 interface TransactionResult {
-    id: string;
-    data: any;
+  id: string;
+  data: any;
 }
 
 /**
- * Handles a payment transaction between a buyer and a seller.
+ * Maneja una transacción de pago entre un comprador y un vendedor.
  *
- * This function executes a Firestore transaction to ensure atomic updates:
- * 1. It reads the buyer's and seller's current balances.
- * 2. It verifies that the buyer has sufficient funds.
- * 3. It creates a new document in the `transacciones` collection.
- * 4. It deducts the amount from the buyer's balance.
- * 5. It adds the amount to the seller's balance.
+ * Esta función ejecuta una transacción de Firestore para asegurar actualizaciones atómicas:
+ * 1. Lee los saldos actuales del comprador y del vendedor.
+ * 2. Verifica que el comprador tenga fondos suficientes.
+ * 3. Crea un nuevo documento en la colección `transacciones`.
+ * 4. Deduce el monto del saldo del comprador.
+ * 5. Agrega el monto al saldo del vendedor.
  *
- * If any step fails, the entire transaction is rolled back.
+ * Si algún paso falla, toda la transacción se revierte.
  *
- * @param {Firestore} db - The Firestore database instance.
- * @param {PaymentDetails} details - The details of the payment.
- * @returns {Promise<TransactionResult>} A promise that resolves with the new transaction's ID and data.
- * @throws {Error} Throws an error if the buyer's balance is insufficient or if any Firestore operation fails.
+ * @param {Firestore} db - La instancia de la base de datos Firestore.
+ * @param {PaymentDetails} details - Los detalles del pago.
+ * @returns {Promise<TransactionResult>} Una promesa que se resuelve con el ID y datos de la nueva transacción.
+ * @throws {Error} Lanza un error si el saldo del comprador es insuficiente o si falla alguna operación de Firestore.
  */
 export async function handlePayment(db: Firestore, details: PaymentDetails): Promise<TransactionResult> {
   const { compradorId, vendedorId, monto, concepto, codigo_producto } = details;
@@ -51,7 +51,7 @@ export async function handlePayment(db: Firestore, details: PaymentDetails): Pro
   const vendedorRef = doc(db, "usuarios", vendedorId);
   const transaccionRef = doc(collection(db, "transacciones"));
 
-  // The transaction logic is wrapped in a promise that we can attach a .catch to.
+  // La lógica de la transacción está envuelta en una promesa para poder adjuntar un .catch
   return runTransaction(db, async (transaction) => {
     const compradorDoc = await transaction.get(compradorRef);
     const vendedorDoc = await transaction.get(vendedorRef);
@@ -59,7 +59,7 @@ export async function handlePayment(db: Firestore, details: PaymentDetails): Pro
     if (!compradorDoc.exists() || !vendedorDoc.exists()) {
       throw new Error("El comprador o el vendedor no existen.");
     }
-    
+
     const newTransactionData = {
       id_comprador: compradorId,
       id_vendedor: vendedorId,
@@ -69,53 +69,53 @@ export async function handlePayment(db: Firestore, details: PaymentDetails): Pro
       fecha: serverTimestamp(),
       estado: "completada",
     };
-    
-    // Only perform balance operations if the amount is greater than 0
+
+    // Solo realizar operaciones de saldo si el monto es mayor a 0
     if (monto > 0) {
-        const compradorData = compradorDoc.data();
-        const saldoComprador = compradorData.saldo_mxn || 0;
+      const compradorData = compradorDoc.data();
+      const saldoComprador = compradorData.saldo_mxn || 0;
 
-        if (saldoComprador < monto) {
-          throw new Error("Saldo insuficiente para realizar la compra.");
-        }
+      if (saldoComprador < monto) {
+        throw new Error("Saldo insuficiente para realizar la compra.");
+      }
 
-        // 2. Update buyer's balance
-        const nuevoSaldoComprador = saldoComprador - monto;
-        transaction.update(compradorRef, { saldo_mxn: nuevoSaldoComprador });
+      // 2. Actualizar saldo del comprador
+      const nuevoSaldoComprador = saldoComprador - monto;
+      transaction.update(compradorRef, { saldo_mxn: nuevoSaldoComprador });
 
-        // 3. Update seller's balance
-        const vendedorData = vendedorDoc.data();
-        const saldoVendedor = vendedorData.saldo_mxn || 0;
-        const nuevoSaldoVendedor = saldoVendedor + monto;
-        transaction.update(vendedorRef, { saldo_mxn: nuevoSaldoVendedor });
+      // 3. Actualizar saldo del vendedor
+      const vendedorData = vendedorDoc.data();
+      const saldoVendedor = vendedorData.saldo_mxn || 0;
+      const nuevoSaldoVendedor = saldoVendedor + monto;
+      transaction.update(vendedorRef, { saldo_mxn: nuevoSaldoVendedor });
     }
 
-    // 1. Create the transaction record
+    // 1. Crear el registro de transacción
     transaction.set(transaccionRef, newTransactionData);
 
     return { id: transaccionRef.id, data: newTransactionData };
   }).catch((error) => {
-    // If it's a known error (like insufficient funds), just re-throw it.
+    // Si es un error conocido (como fondos insuficientes), simplemente relanzarlo.
     if (error.message.includes("Saldo insuficiente") || error.message.includes("no existen")) {
-        throw error;
+      throw error;
     }
 
-    // Otherwise, assume it's a permissions error and emit a detailed error.
+    // De lo contrario, asumir que es un error de permisos y emitir un error detallado.
     const permissionError = new FirestorePermissionError({
-        // We can't know which specific operation failed, so we report a general write operation.
-        // We use the new transaction's path as the primary context.
-        path: transaccionRef.path,
-        operation: 'write', 
-        requestResourceData: {
-            comprador: compradorRef.path,
-            vendedor: vendedorRef.path,
-            monto: monto,
-        },
+      // No podemos saber qué operación específica falló, así que reportamos una operación de escritura general.
+      // Usamos la ruta de la nueva transacción como contexto primario.
+      path: transaccionRef.path,
+      operation: 'write',
+      requestResourceData: {
+        comprador: compradorRef.path,
+        vendedor: vendedorRef.path,
+        monto: monto,
+      },
     });
 
     errorEmitter.emit('permission-error', permissionError);
 
-    // Re-throw the original error to be caught by the calling component's catch block
+    // Relanzar el error original para ser capturado por el bloque catch del componente llamador
     throw new Error(`La transacción falló: ${error.message}`);
   });
 }

@@ -1,10 +1,11 @@
 
+// Definición del tipo Producto
 export type Product = {
   id: string;
   name: string;
   price: number;
   imageUrl: string;
-  imageHint: string;
+  imageHint: string; // Pista para la generación de imágenes con IA
 };
 
 export type TextPost = {
@@ -14,18 +15,18 @@ export type TextPost = {
 }
 
 export type MenuItem = {
-    id: string;
-    name: string;
-    description: string;
-    price: number;
-    imageUrl?: string;
-    imageHint?: string;
-    isAvailable: boolean;
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  imageUrl?: string;
+  imageHint?: string;
+  isAvailable: boolean;
 };
 
 export type MenuCategory = {
-    title: string;
-    items: MenuItem[];
+  title: string;
+  items: MenuItem[];
 };
 
 export type RestaurantMenu = MenuCategory[];
@@ -85,13 +86,13 @@ export const mockUser = {
 };
 
 const defaultSchedule = {
-    Lunes: '9:00 AM - 6:00 PM',
-    Martes: '9:00 AM - 6:00 PM',
-    Miércoles: '9:00 AM - 6:00 PM',
-    Jueves: '9:00 AM - 6:00 PM',
-    Viernes: '9:00 AM - 8:00 PM',
-    Sábado: '10:00 AM - 8:00 PM',
-    Domingo: 'Cerrado',
+  Lunes: '9:00 AM - 6:00 PM',
+  Martes: '9:00 AM - 6:00 PM',
+  Miércoles: '9:00 AM - 6:00 PM',
+  Jueves: '9:00 AM - 6:00 PM',
+  Viernes: '9:00 AM - 8:00 PM',
+  Sábado: '10:00 AM - 8:00 PM',
+  Domingo: 'Cerrado',
 };
 
 const taqueriaMenu: RestaurantMenu = [
@@ -121,61 +122,61 @@ const taqueriaMenu: RestaurantMenu = [
 ];
 
 const pizzaMenu: RestaurantMenu = [
-    {
-        title: "Pizzas Tradicionales",
-        items: [
-            { id: "pizza-pep", name: "Pizza de Pepperoni", description: "Salsa de tomate, mozzarella y pepperoni.", price: 180, isAvailable: true, imageUrl: "https://picsum.photos/seed/pizza-pepperoni/600/800", imageHint: "pepperoni pizza" },
-            { id: "pizza-haw", name: "Pizza Hawaiana", description: "Salsa de tomate, mozzarella, jamón y piña.", price: 190, isAvailable: true, imageUrl: "https://picsum.photos/seed/pizza-hawaiian/600/800", imageHint: "hawaiian pizza" },
-        ]
-    },
-    {
-        title: "Bebidas",
-        items: [
-             { id: "pizza-coca-2l", name: "Coca-Cola (2L)", description: "Refresco de cola familiar.", price: 35, isAvailable: true },
-        ]
-    }
+  {
+    title: "Pizzas Tradicionales",
+    items: [
+      { id: "pizza-pep", name: "Pizza de Pepperoni", description: "Salsa de tomate, mozzarella y pepperoni.", price: 180, isAvailable: true, imageUrl: "https://picsum.photos/seed/pizza-pepperoni/600/800", imageHint: "pepperoni pizza" },
+      { id: "pizza-haw", name: "Pizza Hawaiana", description: "Salsa de tomate, mozzarella, jamón y piña.", price: 190, isAvailable: true, imageUrl: "https://picsum.photos/seed/pizza-hawaiian/600/800", imageHint: "hawaiian pizza" },
+    ]
+  },
+  {
+    title: "Bebidas",
+    items: [
+      { id: "pizza-coca-2l", name: "Coca-Cola (2L)", description: "Refresco de cola familiar.", price: 35, isAvailable: true },
+    ]
+  }
 ];
 
 const sushiMenu: RestaurantMenu = [
-    {
-        title: "Rollos Clásicos",
-        items: [
-            { id: "sushi-california", name: "Rollo California", description: "Surimi, pepino, aguacate y queso crema por dentro, ajonjolí por fuera.", price: 120, isAvailable: true, imageUrl: "https://picsum.photos/seed/sushi-california/600/800", imageHint: "california roll" },
-            { id: "sushi-philly", name: "Rollo Philadelphia", description: "Salmón, pepino y queso crema.", price: 140, isAvailable: true, imageUrl: "https://picsum.photos/seed/sushi-philadelphia/600/800", imageHint: "philadelphia roll" },
-        ]
-    }
+  {
+    title: "Rollos Clásicos",
+    items: [
+      { id: "sushi-california", name: "Rollo California", description: "Surimi, pepino, aguacate y queso crema por dentro, ajonjolí por fuera.", price: 120, isAvailable: true, imageUrl: "https://picsum.photos/seed/sushi-california/600/800", imageHint: "california roll" },
+      { id: "sushi-philly", name: "Rollo Philadelphia", description: "Salmón, pepino y queso crema.", price: 140, isAvailable: true, imageUrl: "https://picsum.photos/seed/sushi-philadelphia/600/800", imageHint: "philadelphia roll" },
+    ]
+  }
 ];
 
 
 const cinemaShowtimes: CinemaShowtimes = [
-    {
-        id: 'movie-01',
-        title: 'El Planeta de los Simios: Nuevo Reino',
-        posterUrl: 'https://picsum.photos/seed/apes-movie/400/600',
-        rating: 'PG-13',
-        duration: '2h 25m',
-        price: 80,
-        synopsis: 'Muchos años después del reinado de César, un joven simio emprende un viaje que le llevará a cuestionar todo lo que le han enseñado sobre el pasado.',
-        showtimes: [
-            { id: 'st-01-1', time: '16:00', format: '2D', isAvailable: true },
-            { id: 'st-01-2', time: '18:45', format: '2D', isAvailable: true },
-            { id: 'st-01-3', time: '21:30', format: '3D', isAvailable: false },
-        ]
-    },
-    {
-        id: 'movie-02',
-        title: 'Garfield: Fuera de Casa',
-        posterUrl: 'https://picsum.photos/seed/garfield-movie/400/600',
-        rating: 'PG',
-        duration: '1h 41m',
-        price: 75,
-        synopsis: 'Después de un reencuentro inesperado con su padre, Garfield y su amigo canino Odie se ven forzados a abandonar su vida de mimos para unirse a un divertido atraco.',
-        showtimes: [
-            { id: 'st-02-1', time: '15:30', format: '2D', isAvailable: true },
-            { id: 'st-02-2', time: '17:45', format: '2D', isAvailable: true },
-            { id: 'st-02-3', time: '20:00', format: '2D', isAvailable: true },
-        ]
-    }
+  {
+    id: 'movie-01',
+    title: 'El Planeta de los Simios: Nuevo Reino',
+    posterUrl: 'https://picsum.photos/seed/apes-movie/400/600',
+    rating: 'PG-13',
+    duration: '2h 25m',
+    price: 80,
+    synopsis: 'Muchos años después del reinado de César, un joven simio emprende un viaje que le llevará a cuestionar todo lo que le han enseñado sobre el pasado.',
+    showtimes: [
+      { id: 'st-01-1', time: '16:00', format: '2D', isAvailable: true },
+      { id: 'st-01-2', time: '18:45', format: '2D', isAvailable: true },
+      { id: 'st-01-3', time: '21:30', format: '3D', isAvailable: false },
+    ]
+  },
+  {
+    id: 'movie-02',
+    title: 'Garfield: Fuera de Casa',
+    posterUrl: 'https://picsum.photos/seed/garfield-movie/400/600',
+    rating: 'PG',
+    duration: '1h 41m',
+    price: 75,
+    synopsis: 'Después de un reencuentro inesperado con su padre, Garfield y su amigo canino Odie se ven forzados a abandonar su vida de mimos para unirse a un divertido atraco.',
+    showtimes: [
+      { id: 'st-02-1', time: '15:30', format: '2D', isAvailable: true },
+      { id: 'st-02-2', time: '17:45', format: '2D', isAvailable: true },
+      { id: 'st-02-3', time: '20:00', format: '2D', isAvailable: true },
+    ]
+  }
 ];
 
 export const mockSellers: Seller[] = [
@@ -276,15 +277,15 @@ export const mockSellers: Seller[] = [
     ],
     terminos_busqueda: ['abarrotes', 'tiendita', 'refresco', 'soda', 'papitas']
   },
-   { 
-    id: "burros-el-panzon", 
+  {
+    id: "burros-el-panzon",
     sellerType: "standard",
-    name: "Burros Percherones 'El Panzón'", 
-    tagline: 'Los más grandes de la ciudad', 
-    logoUrl: 'https://picsum.photos/seed/burros-logo/640/640', 
-    giro: 'Puesto de comida', 
-    status: 'abierto', 
-    schedule: defaultSchedule, 
+    name: "Burros Percherones 'El Panzón'",
+    tagline: 'Los más grandes de la ciudad',
+    logoUrl: 'https://picsum.photos/seed/burros-logo/640/640',
+    giro: 'Puesto de comida',
+    status: 'abierto',
+    schedule: defaultSchedule,
     products: [{ id: "prod-burro", name: "Burro Percherón", price: 120, imageUrl: "https://picsum.photos/seed/burro-percheron/640/640", imageHint: "large burrito" }],
     textPost: {
       text: '¡HOY! Burro percherón de 1/2 metro al 2x1.',
@@ -300,21 +301,21 @@ export const mockSellers: Seller[] = [
     logoUrl: "https://picsum.photos/seed/celfix-logo/640/640",
     giro: "Servicio técnico",
     status: "cerrado",
-    schedule: {...defaultSchedule, Sábado: '10:00 AM - 2:00 PM', Domingo: 'Cerrado' },
+    schedule: { ...defaultSchedule, Sábado: '10:00 AM - 2:00 PM', Domingo: 'Cerrado' },
     products: [
       { id: "prod-screen", name: "Reparación pantalla", price: 800, imageUrl: "https://picsum.photos/seed/cracked-phone/640/640", imageHint: "cracked phone screen" },
     ],
     terminos_busqueda: ['celular', 'reparacion', 'pantalla', 'iphone', 'samsung']
   },
-  { 
-    id: "coyotas-dona-cuca", 
+  {
+    id: "coyotas-dona-cuca",
     sellerType: "standard",
-    name: "Coyotas 'Doña Cuca'", 
-    tagline: 'La receta tradicional', 
-    logoUrl: 'https://picsum.photos/seed/coyotas-logo/640/640', 
-    giro: 'Postres', 
-    status: 'abierto', 
-    schedule: defaultSchedule, 
+    name: "Coyotas 'Doña Cuca'",
+    tagline: 'La receta tradicional',
+    logoUrl: 'https://picsum.photos/seed/coyotas-logo/640/640',
+    giro: 'Postres',
+    status: 'abierto',
+    schedule: defaultSchedule,
     products: [{ id: "prod-coyota", name: "Caja de Coyotas", price: 150, imageUrl: "https://picsum.photos/seed/coyotas-box/640/640", imageHint: "coyotas box" }],
     textPost: {
       text: '¿Ya probaste nuestras coyotas de piloncillo? ¡Las originales!',
@@ -331,7 +332,7 @@ export const mockSellers: Seller[] = [
     logoUrl: "https://picsum.photos/seed/dulce-capricho-logo/640/640",
     giro: "Repostería casera",
     status: "abierto",
-    schedule: {...defaultSchedule, Domingo: '11:00 AM - 5:00 PM'},
+    schedule: { ...defaultSchedule, Domingo: '11:00 AM - 5:00 PM' },
     products: [
       { id: "prod-cake", name: "Rebanada de Pastel", price: 65, imageUrl: "https://picsum.photos/seed/cake-slice/640/640", imageHint: "chocolate cake slice" },
     ],
@@ -345,21 +346,21 @@ export const mockSellers: Seller[] = [
     logoUrl: "https://picsum.photos/seed/bazar-logo/640/640",
     giro: "Venta de segunda mano",
     status: "cerrado",
-    schedule: {...defaultSchedule, Lunes: 'Cerrado', Martes: 'Cerrado'},
+    schedule: { ...defaultSchedule, Lunes: 'Cerrado', Martes: 'Cerrado' },
     products: [
       { id: "prod-jacket", name: "Chamarra de mezclilla", price: 250, imageUrl: "https://picsum.photos/seed/denim-jacket/640/640", imageHint: "denim jacket" },
     ],
     terminos_busqueda: ['ropa', 'segunda mano', 'bazar', 'chamarra', 'moda']
   },
-  { 
-    id: "neveria-la-polar", 
+  {
+    id: "neveria-la-polar",
     sellerType: "standard",
-    name: "Nevería 'La Polar'", 
-    tagline: 'Nieves de garrafa artesanales', 
-    logoUrl: 'https://picsum.photos/seed/neveria-logo/640/640', 
-    giro: 'Postres', 
-    status: 'abierto', 
-    schedule: defaultSchedule, 
+    name: "Nevería 'La Polar'",
+    tagline: 'Nieves de garrafa artesanales',
+    logoUrl: 'https://picsum.photos/seed/neveria-logo/640/640',
+    giro: 'Postres',
+    status: 'abierto',
+    schedule: defaultSchedule,
     products: [{ id: "prod-icecream", name: "Nieve de Garrafa", price: 50, imageUrl: "https://picsum.photos/seed/ice-cream-garrafa/640/640", imageHint: "artisanal ice cream" }],
     textPost: {
       text: 'Refresca tu tarde con una nieve de garrafa. ¡Sabor del día: Pitahaya!',
@@ -403,7 +404,7 @@ export const mockSellers: Seller[] = [
     logoUrl: "https://picsum.photos/seed/nails-logo/640/640",
     giro: "Servicios de belleza",
     status: "abierto",
-    schedule: {...defaultSchedule, Domingo: 'Cerrado'},
+    schedule: { ...defaultSchedule, Domingo: 'Cerrado' },
     products: [
       { id: "prod-nails", name: "Aplicación de acrílico", price: 350, imageUrl: "https://picsum.photos/seed/acrylic-nails/640/640", imageHint: "acrylic nails" },
     ],
@@ -417,35 +418,35 @@ export const mockSellers: Seller[] = [
     logoUrl: "https://picsum.photos/seed/verduras-logo/640/640",
     giro: "Venta de productos frescos",
     status: "cerrado",
-    schedule: {...defaultSchedule, Domingo: 'Cerrado'},
+    schedule: { ...defaultSchedule, Domingo: 'Cerrado' },
     products: [
       { id: "prod-mango", name: "Kilo de Mango", price: 25, imageUrl: "https://picsum.photos/seed/fresh-mangoes/640/640", imageHint: "fresh mangoes" },
     ],
     terminos_busqueda: ['frutas', 'verduras', 'fresco', 'mandado', 'mango']
   },
-  { 
-    id: "mariscos-el-costenito", 
-    sellerType: "standard", 
-    name: "Mariscos 'El Costeñito'", 
-    tagline: 'Ceviche fresco todos los días', 
-    logoUrl: 'https://picsum.photos/seed/mariscos-logo/640/640', 
-    giro: 'Puesto de comida', 
-    status: 'abierto', 
-    schedule: defaultSchedule, 
-    products: [{ id: "prod-ceviche", name: "Tostada de Ceviche", price: 80, imageUrl: "https://picsum.photos/seed/ceviche-tostada/640/640", imageHint: "ceviche tostada" }], 
-    terminos_busqueda: ['mariscos', 'ceviche', 'pescado', 'fresco', 'comida del mar'] 
+  {
+    id: "mariscos-el-costenito",
+    sellerType: "standard",
+    name: "Mariscos 'El Costeñito'",
+    tagline: 'Ceviche fresco todos los días',
+    logoUrl: 'https://picsum.photos/seed/mariscos-logo/640/640',
+    giro: 'Puesto de comida',
+    status: 'abierto',
+    schedule: defaultSchedule,
+    products: [{ id: "prod-ceviche", name: "Tostada de Ceviche", price: 80, imageUrl: "https://picsum.photos/seed/ceviche-tostada/640/640", imageHint: "ceviche tostada" }],
+    terminos_busqueda: ['mariscos', 'ceviche', 'pescado', 'fresco', 'comida del mar']
   },
-  { 
-    id: "cafe-el-tostado", 
-    sellerType: "standard", 
-    name: "Café 'El Tostado'", 
-    tagline: 'Café de especialidad recién tostado', 
-    logoUrl: 'https://picsum.photos/seed/cafe-logo/640/640', 
-    giro: 'Cafetería', 
-    status: 'cerrado', 
-    schedule: defaultSchedule, 
-    products: [{ id: "prod-coffee", name: "Café Americano", price: 45, imageUrl: "https://picsum.photos/seed/americano-coffee/640/640", imageHint: "black coffee" }], 
-    terminos_busqueda: ['cafe', 'cafeteria', 'espresso', 'bebidas', 'postres'] 
+  {
+    id: "cafe-el-tostado",
+    sellerType: "standard",
+    name: "Café 'El Tostado'",
+    tagline: 'Café de especialidad recién tostado',
+    logoUrl: 'https://picsum.photos/seed/cafe-logo/640/640',
+    giro: 'Cafetería',
+    status: 'cerrado',
+    schedule: defaultSchedule,
+    products: [{ id: "prod-coffee", name: "Café Americano", price: 45, imageUrl: "https://picsum.photos/seed/americano-coffee/640/640", imageHint: "black coffee" }],
+    terminos_busqueda: ['cafe', 'cafeteria', 'espresso', 'bebidas', 'postres']
   },
   {
     id: 'floreria-el-jardin',
@@ -491,19 +492,19 @@ export const mockSellers: Seller[] = [
     schedule: { ...defaultSchedule, Lunes: '7:00 AM - 3:00 PM', Martes: '7:00 AM - 3:00 PM', Miércoles: '7:00 AM - 3:00 PM', Jueves: '7:00 AM - 3:00 PM', Viernes: '7:00 AM - 3:00 PM', Sábado: '8:00 AM - 2:00 PM', Domingo: 'Cerrado' },
     products: [],
     restaurantMenu: [
-        {
-            title: 'Jugos (500ml)',
-            items: [
-                { id: 'menu-jugo-verde', name: 'Jugo Verde Detox', description: 'Piña, nopal, apio, perejil y jugo de naranja.', price: 55, isAvailable: true, imageUrl: 'https://picsum.photos/seed/jugo-verde/600/800', imageHint: 'green juice' },
-                { id: 'menu-jugo-energia', name: 'Energía Naranja', description: 'Naranja, zanahoria y un toque de jengibre.', price: 50, isAvailable: true }
-            ]
-        },
-        {
-            title: 'Smoothies (500ml)',
-            items: [
-                { id: 'menu-smoothie-fresa', name: 'Smoothie de Fresa y Plátano', description: 'Fresa, plátano, leche de almendras y avena.', price: 65, isAvailable: true, imageUrl: 'https://picsum.photos/seed/fresa-smoothie/600/800', imageHint: 'strawberry smoothie' }
-            ]
-        }
+      {
+        title: 'Jugos (500ml)',
+        items: [
+          { id: 'menu-jugo-verde', name: 'Jugo Verde Detox', description: 'Piña, nopal, apio, perejil y jugo de naranja.', price: 55, isAvailable: true, imageUrl: 'https://picsum.photos/seed/jugo-verde/600/800', imageHint: 'green juice' },
+          { id: 'menu-jugo-energia', name: 'Energía Naranja', description: 'Naranja, zanahoria y un toque de jengibre.', price: 50, isAvailable: true }
+        ]
+      },
+      {
+        title: 'Smoothies (500ml)',
+        items: [
+          { id: 'menu-smoothie-fresa', name: 'Smoothie de Fresa y Plátano', description: 'Fresa, plátano, leche de almendras y avena.', price: 65, isAvailable: true, imageUrl: 'https://picsum.photos/seed/fresa-smoothie/600/800', imageHint: 'strawberry smoothie' }
+        ]
+      }
     ],
     terminos_busqueda: ['jugos', 'smoothies', 'saludable', 'desayuno', 'bebidas', 'fresco']
   },
@@ -517,7 +518,7 @@ export const mockSellers: Seller[] = [
     status: 'cerrado',
     schedule: { ...defaultSchedule, Domingo: 'Cerrado' },
     products: [
-        { id: 'prod-servicio-bici', name: 'Servicio Básico de Ajuste', price: 250, imageUrl: 'https://picsum.photos/seed/bici-reparacion/640/640', imageHint: 'bike repair' }
+      { id: 'prod-servicio-bici', name: 'Servicio Básico de Ajuste', price: 250, imageUrl: 'https://picsum.photos/seed/bici-reparacion/640/640', imageHint: 'bike repair' }
     ],
     terminos_busqueda: ['bicicleta', 'taller', 'reparación', 'mantenimiento', 'ciclismo']
   },
@@ -557,7 +558,7 @@ export const mockSellers: Seller[] = [
     logoUrl: "https://picsum.photos/seed/telas-logo/640/640",
     giro: "Mercería",
     status: "cerrado",
-    schedule: {...defaultSchedule, Domingo: 'Cerrado'},
+    schedule: { ...defaultSchedule, Domingo: 'Cerrado' },
     products: [
       { id: "prod-tela-lino", name: "Metro de Tela de Lino", price: 180, imageUrl: "https://picsum.photos/seed/tela-lino/640/640", imageHint: "linen fabric" },
     ],
@@ -567,11 +568,11 @@ export const mockSellers: Seller[] = [
 
 
 export const mockTransactions: Transaction[] = [
-    { id: 'txn1', type: 'deposit', amount: 1500.00, date: '2024-07-20', description: 'Depósito bancario', status: 'Completed' },
-    { id: 'txn2', type: 'payment', amount: -70.00, date: '2024-07-21', description: 'Pago a Dogos de la Uni', status: 'Completed' },
-    { id: 'txn3', type: 'payment', amount: -350.00, date: '2024-07-22', description: 'Pago a Fantasy Nails', status: 'Completed' },
-    { id: 'txn4', type: 'deposit', amount: 2000.00, date: '2024-07-23', description: 'Depósito bancario', status: 'Pending' },
-    { id: 'txn5', type: 'payment', amount: -65.00, date: '2024-07-24', description: 'Pago a Dulce Capricho', status: 'Completed' },
+  { id: 'txn1', type: 'deposit', amount: 1500.00, date: '2024-07-20', description: 'Depósito bancario', status: 'Completed' },
+  { id: 'txn2', type: 'payment', amount: -70.00, date: '2024-07-21', description: 'Pago a Dogos de la Uni', status: 'Completed' },
+  { id: 'txn3', type: 'payment', amount: -350.00, date: '2024-07-22', description: 'Pago a Fantasy Nails', status: 'Completed' },
+  { id: 'txn4', type: 'deposit', amount: 2000.00, date: '2024-07-23', description: 'Depósito bancario', status: 'Pending' },
+  { id: 'txn5', type: 'payment', amount: -65.00, date: '2024-07-24', description: 'Pago a Dulce Capricho', status: 'Completed' },
 ];
 
 export const mockSellerData = {
@@ -588,4 +589,3 @@ export const mockSellerData = {
   ],
 }
 
-    

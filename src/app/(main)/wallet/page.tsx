@@ -39,13 +39,13 @@ export default function WalletPage() {
   }
 
   const formatDate = (dateString: string) => {
-    // Note: The mock data uses a string 'YYYY-MM-DD', but Firestore would use a Timestamp.
-    // This function is adapted for the mock data.
-    const date = new Date(dateString + 'T00:00:00'); // Add time to avoid timezone issues
+    // Nota: Los datos de prueba usan una cadena 'YYYY-MM-DD', pero Firestore usaría un Timestamp.
+    // Esta función está adaptada para los datos de prueba.
+    const date = new Date(dateString + 'T00:00:00'); // Añadir hora para evitar problemas de zona horaria
     return format(date, "d 'de' MMMM 'de' yyyy", { locale: es });
   };
-  
-  // Using mock data for demonstration
+
+  // Usando datos de prueba para demostración
   const allTransactions: Transaction[] = mockTransactions;
 
   if (isLoading) {
@@ -101,8 +101,8 @@ export default function WalletPage() {
                             "p-1 rounded-full",
                             isDeposit ? "bg-green-100 dark:bg-green-900" : "bg-red-100 dark:bg-red-900"
                           )}>
-                            {isDeposit ? 
-                              <ArrowDownLeft className="h-4 w-4 text-green-600 dark:text-green-400" /> : 
+                            {isDeposit ?
+                              <ArrowDownLeft className="h-4 w-4 text-green-600 dark:text-green-400" /> :
                               <ArrowUpRight className="h-4 w-4 text-red-600 dark:text-red-400" />}
                           </span>
                           <div>

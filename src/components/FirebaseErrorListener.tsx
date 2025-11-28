@@ -5,35 +5,35 @@ import { errorEmitter } from '@/firebase/error-emitter';
 import { FirestorePermissionError } from '@/firebase/errors';
 
 /**
- * An invisible component that listens for globally emitted 'permission-error' events.
- * It throws any received error to be caught by Next.js's global-error.tsx.
+ * Un componente invisible que escucha eventos 'permission-error' emitidos globalmente.
+ * Lanza cualquier error recibido para ser capturado por global-error.tsx de Next.js.
  */
 export function FirebaseErrorListener() {
-  // Use the specific error type for the state for type safety.
+  // Usa el tipo de error específico para el estado para seguridad de tipos.
   const [error, setError] = useState<FirestorePermissionError | null>(null);
 
   useEffect(() => {
-    // The callback now expects a strongly-typed error, matching the event payload.
+    // El callback ahora espera un error fuertemente tipado, coincidiendo con la carga útil del evento.
     const handleError = (error: FirestorePermissionError) => {
-      // Set error in state to trigger a re-render.
+      // Establecer error en el estado para disparar un re-render.
       setError(error);
     };
 
-    // The typed emitter will enforce that the callback for 'permission-error'
-    // matches the expected payload type (FirestorePermissionError).
+    // El emisor tipado asegurará que el callback para 'permission-error'
+    // coincida con el tipo de carga útil esperado (FirestorePermissionError).
     errorEmitter.on('permission-error', handleError);
 
-    // Unsubscribe on unmount to prevent memory leaks.
+    // Desuscribirse al desmontar para prevenir fugas de memoria.
     return () => {
       errorEmitter.off('permission-error', handleError);
     };
   }, []);
 
-  // On re-render, if an error exists in state, throw it.
+  // Al re-renderizar, si existe un error en el estado, lanzarlo.
   if (error) {
     throw error;
   }
 
-  // This component renders nothing.
+  // Este componente no renderiza nada.
   return null;
 }

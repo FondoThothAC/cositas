@@ -73,28 +73,28 @@ export function LoginForm({ demoUser }: LoginFormProps) {
     setIsLoading(true);
     try {
       await signInWithEmailAndPassword(auth, values.email, values.password);
-      // Let the page redirect handle success
+      // Dejar que la redirección de la página maneje el éxito
     } catch (error: any) {
-      // If user doesn't exist, try to create it (for demo purposes)
+      // Si el usuario no existe, intentar crearlo (para propósitos de demostración)
       if (error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') {
-        if (values.email.endsWith('@cositas.app')) { // Only for demo users
+        if (values.email.endsWith('@cositas.app')) { // Solo para usuarios demo
           try {
             await createUserWithEmailAndPassword(auth, values.email, values.password);
-            // Now try to sign in again
+            // Ahora intentar iniciar sesión de nuevo
             await signInWithEmailAndPassword(auth, values.email, values.password);
           } catch (creationError: any) {
-             toast({
+            toast({
               variant: "destructive",
               title: "Error de Demo",
               description: "No se pudo crear o iniciar sesión con el usuario de demostración.",
             });
           }
         } else {
-             toast({
-                variant: "destructive",
-                title: "Credenciales Incorrectas",
-                description: "El correo o la contraseña no son correctos. Por favor, verifica tus datos.",
-             });
+          toast({
+            variant: "destructive",
+            title: "Credenciales Incorrectas",
+            description: "El correo o la contraseña no son correctos. Por favor, verifica tus datos.",
+          });
         }
       } else {
         console.error("Login failed", error);
@@ -152,11 +152,11 @@ export function LoginForm({ demoUser }: LoginFormProps) {
         </Form>
         <Separator className="my-6" />
         <div className="space-y-4">
-            <p className="text-center text-sm text-muted-foreground">O entra rápidamente con</p>
-            <div className="grid grid-cols-2 gap-4">
-                <Button variant="outline"><ShieldCheck /> PIN de 6 dígitos</Button>
-                <Button variant="outline"><Fingerprint /> Huella Digital</Button>
-            </div>
+          <p className="text-center text-sm text-muted-foreground">O entra rápidamente con</p>
+          <div className="grid grid-cols-2 gap-4">
+            <Button variant="outline"><ShieldCheck /> PIN de 6 dígitos</Button>
+            <Button variant="outline"><Fingerprint /> Huella Digital</Button>
+          </div>
         </div>
       </CardContent>
       <CardFooter className="flex-col items-start gap-4">

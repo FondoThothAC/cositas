@@ -3,13 +3,13 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Controls access to user profiles.
+     * @description Controla el acceso a los perfiles de usuario.
      * @path /usuarios/{userId}
-     * @allow (create) User with UID 'user123' can create their own profile if request.auth.uid == 'user123'.
-     * @allow (get, update, delete) User with UID 'user123' can read/update/delete their own profile if request.auth.uid == 'user123'.
-     * @deny (create) User with UID 'user456' cannot create a profile with ID 'user123'.
-     * @deny (get, update, delete) User with UID 'user456' cannot read/update/delete profile 'user123'.
-     * @principle Enforces document ownership for all operations.
+     * @allow (create) El usuario con UID 'user123' puede crear su propio perfil si request.auth.uid == 'user123'.
+     * @allow (get, update, delete) El usuario con UID 'user123' puede leer/actualizar/borrar su propio perfil si request.auth.uid == 'user123'.
+     * @deny (create) El usuario con UID 'user456' no puede crear un perfil con ID 'user123'.
+     * @deny (get, update, delete) El usuario con UID 'user456' no puede leer/actualizar/borrar el perfil 'user123'.
+     * @principle Impone la propiedad del documento para todas las operaciones.
      */
     match /usuarios/{userId} {
       function isOwner(userId) {
@@ -25,13 +25,13 @@ service cloud.firestore {
     }
 
     /**
-     * @description Controls access to transaction records.
+     * @description Controla el acceso a los registros de transacciones.
      * @path /transacciones/{transaccionId}
-     * @allow (create) User can create a transaction as either buyer or seller.
-     * @allow (get) Users involved in a transaction (buyer or seller) can read it.
-     * @allow (update, delete) No one can update or delete a transaction.
-     * @deny (get) User not involved cannot read the transaction.
-     * @principle Limits access to involved parties (buyer/seller).
+     * @allow (create) El usuario puede crear una transacción como comprador o vendedor.
+     * @allow (get) Los usuarios involucrados en una transacción (comprador o vendedor) pueden leerla.
+     * @allow (update, delete) Nadie puede actualizar o borrar una transacción.
+     * @deny (get) Un usuario no involucrado no puede leer la transacción.
+     * @principle Limita el acceso a las partes involucradas (comprador/vendedor).
      */
     match /transacciones/{transaccionId} {
       function isBuyerOrSeller(id_comprador, id_vendedor) {
@@ -47,12 +47,12 @@ service cloud.firestore {
     }
 
     /**
-     * @description Controls access to unique identifiers (CURP, phone).
+     * @description Controla el acceso a identificadores únicos (CURP, teléfono).
      * @path /identificadores_unicos/{identificadorId}
-     * @allow (create) Only the owner can create a new unique identifier entry.
-     * @allow (get) Only the owner can get their identifier.
-     * @deny (update, delete) No one can update or delete a unique identifier entry.
-     * @principle Ensures the uniqueness of user identifiers.
+     * @allow (create) Solo el propietario puede crear una nueva entrada de identificador único.
+     * @allow (get) Solo el propietario puede obtener su identificador.
+     * @deny (update, delete) Nadie puede actualizar o borrar una entrada de identificador único.
+     * @principle Asegura la unicidad de los identificadores de usuario.
      */
     match /identificadores_unicos/{identificadorId} {
       allow get: if request.auth != null && identificadorId == request.auth.uid;
@@ -63,12 +63,12 @@ service cloud.firestore {
     }
 
     /**
-     * @description Controls access to stories.
+     * @description Controla el acceso a las historias.
      * @path /historias/{historiaId}
-     * @allow (get, list) Anyone can read stories.
-     * @allow (create) The owner can create their own story.
-     * @allow (update, delete) The owner can update/delete their own story.
-     * @principle Allows public read access with owner-only writes.
+     * @allow (get, list) Cualquiera puede leer las historias.
+     * @allow (create) El propietario puede crear su propia historia.
+     * @allow (update, delete) El propietario puede actualizar/borrar su propia historia.
+     * @principle Permite acceso de lectura público con escritura solo para el propietario.
      */
     match /historias/{historiaId} {
         function isOwner() {
@@ -82,11 +82,11 @@ service cloud.firestore {
     }
 
     /**
-     * @description Controls access to orders.
+     * @description Controla el acceso a los pedidos.
      * @path /pedidos/{pedidoId}
-     * @allow (get, list) Anyone can read orders.
-     * @allow (create, update, delete) No one can create, update, or delete an order.
-     * @principle Read-only access to order data.
+     * @allow (get, list) Cualquiera puede leer los pedidos.
+     * @allow (create, update, delete) Nadie puede crear, actualizar o borrar un pedido (directamente desde cliente).
+     * @principle Acceso de solo lectura a los datos de pedidos.
      */
     match /pedidos/{pedidoId} {
       allow get, list: if true;
@@ -96,12 +96,12 @@ service cloud.firestore {
     }
 
     /**
-     * @description Controls access to chat rooms.
+     * @description Controla el acceso a las salas de chat.
      * @path /chats/{chatId}
-     * @allow (get, list) Users participating in the chat can read it.
-     * @allow (create) Users participating in the chat can create it.
-     * @allow (update, delete) No one can update or delete a chat room.
-     * @principle Restricts access to chat participants.
+     * @allow (get, list) Los usuarios participantes en el chat pueden leerlo.
+     * @allow (create) Los usuarios participantes en el chat pueden crearlo.
+     * @allow (update, delete) Nadie puede actualizar o borrar una sala de chat.
+     * @principle Restringe el acceso a los participantes del chat.
      */
     match /chats/{chatId} {
         function isParticipant(userId) {
@@ -120,12 +120,12 @@ service cloud.firestore {
         allow delete: if false;
 
         /**
-         * @description Controls access to messages within a chat room.
+         * @description Controla el acceso a los mensajes dentro de una sala de chat.
          * @path /chats/{chatId}/mensajes/{mensajeId}
-         * @allow (get, list) Users participating in the chat can read messages.
-         * @allow (create) Only a participant can create a message.
-         * @allow (update, delete) No one can update or delete a message.
-         * @principle Limits access to chat participants for messaging.
+         * @allow (get, list) Los usuarios participantes en el chat pueden leer los mensajes.
+         * @allow (create) Solo un participante puede crear un mensaje.
+         * @allow (update, delete) Nadie puede actualizar o borrar un mensaje.
+         * @principle Limita el acceso a los participantes del chat para mensajería.
          */
         match /mensajes/{mensajeId} {
             function isParticipantOfChat(chatId) {

@@ -56,12 +56,12 @@ export function PaymentDialog({ seller, amount, concepto, imageUrl, children, on
   const { data: userProfile } = useDoc(userProfileRef);
 
   const subtotal = amount;
-  
+
   let tipAmount = 0;
   if (tipPercentage === "custom") {
     tipAmount = customTip;
   } else if (tipPercentage === "round") {
-    const totalWithPotentialTip = subtotal; // Start with subtotal
+    const totalWithPotentialTip = subtotal; // Comenzar con el subtotal
     const roundedTotal = Math.ceil(totalWithPotentialTip / 5) * 5;
     tipAmount = roundedTotal > subtotal ? roundedTotal - subtotal : 0;
   }
@@ -83,7 +83,7 @@ export function PaymentDialog({ seller, amount, concepto, imageUrl, children, on
 
     setIsLoading(true);
 
-    const finalConcepto = tipAmount > 0 
+    const finalConcepto = tipAmount > 0
       ? `${concepto} + Propina`
       : concepto;
 
@@ -94,19 +94,19 @@ export function PaymentDialog({ seller, amount, concepto, imageUrl, children, on
         monto: totalAmount,
         concepto: finalConcepto,
       });
-      
+
       setTransactionId(newTransaction.id);
       setIsLoading(false);
       setIsSuccess(true);
-      
+
       onSuccess?.();
 
     } catch (error: any) {
       console.error("Payment failed: ", error);
       setIsLoading(false);
-      
+
       let description = "No se pudo completar la transacción.";
-      
+
       if (error.message.includes("Saldo insuficiente")) {
         description = "No tienes saldo suficiente en tu billetera para completar esta compra.";
       } else if (error.message.includes("El comprador o el vendedor no existen")) {
@@ -151,11 +151,11 @@ export function PaymentDialog({ seller, amount, concepto, imageUrl, children, on
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Confirmar Pago</DialogTitle>
-           {!isSuccess && (
-                <DialogDescription>
-                    Estás a punto de pagar a <span className="font-semibold">{seller.name}</span>.
-                </DialogDescription>
-           )}
+          {!isSuccess && (
+            <DialogDescription>
+              Estás a punto de pagar a <span className="font-semibold">{seller.name}</span>.
+            </DialogDescription>
+          )}
         </DialogHeader>
 
         {isSuccess ? (
@@ -164,25 +164,25 @@ export function PaymentDialog({ seller, amount, concepto, imageUrl, children, on
             <p className="text-xl font-semibold">¡Pago Realizado!</p>
             <p className="text-sm text-muted-foreground text-center">Se ha generado un recibo digital de tu compra.</p>
             <div className="bg-muted p-4 rounded-lg w-full flex flex-col items-center space-y-3">
-                <Image src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=txn_12345" alt="Código QR" width={120} height={120}/>
-                <div className="text-center">
-                    <p className="text-xs text-muted-foreground">ID de Transacción</p>
-                    <p className="font-mono text-xs">{transactionId}</p>
-                </div>
+              <Image src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=txn_12345" alt="Código QR" width={120} height={120} />
+              <div className="text-center">
+                <p className="text-xs text-muted-foreground">ID de Transacción</p>
+                <p className="font-mono text-xs">{transactionId}</p>
+              </div>
             </div>
             <div className="w-full space-y-2 pt-4">
-                 <Button asChild className="w-full">
-                    <Link href={`/chat/${chatID}`}>
-                        <MessageSquare className="mr-2 h-4 w-4"/>
-                        Ver recibo en el chat
-                    </Link>
-                </Button>
-                <Button variant="outline" className="w-full" onClick={() => handleOpenChange(false)}>Cerrar</Button>
+              <Button asChild className="w-full">
+                <Link href={`/chat/${chatID}`}>
+                  <MessageSquare className="mr-2 h-4 w-4" />
+                  Ver recibo en el chat
+                </Link>
+              </Button>
+              <Button variant="outline" className="w-full" onClick={() => handleOpenChange(false)}>Cerrar</Button>
             </div>
           </div>
         ) : (
           <div className="space-y-4 py-4">
-            {/* Product and Quantity */}
+            {/* Producto y Cantidad */}
             <div className="flex items-center gap-4">
               {imageUrl && <Image src={imageUrl} alt={concepto} width={80} height={80} className="rounded-md object-cover" />}
               <div className="flex-1">
@@ -191,7 +191,7 @@ export function PaymentDialog({ seller, amount, concepto, imageUrl, children, on
               </div>
             </div>
 
-            {/* Tip Section */}
+            {/* Sección de Propina */}
             <div className="space-y-2">
               <Label>Añadir propina (opcional)</Label>
               <RadioGroup value={tipPercentage} onValueChange={setTipPercentage} className="grid grid-cols-5 gap-2">
@@ -201,73 +201,73 @@ export function PaymentDialog({ seller, amount, concepto, imageUrl, children, on
                     {p}%
                   </Label>
                 ))}
-                 <Label className={cn("border rounded-md p-2 text-center cursor-pointer hover:bg-muted text-xs", tipPercentage === 'round' && "bg-muted border-primary")}>
-                    <RadioGroupItem value="round" id="tip-round" className="sr-only" />
-                    Redondear
-                  </Label>
-                   <Label className={cn("border rounded-md p-2 text-center cursor-pointer hover:bg-muted text-xs", tipPercentage === 'custom' && "bg-muted border-primary")}>
-                    <RadioGroupItem value="custom" id="tip-custom" className="sr-only" />
-                    Otro
-                  </Label>
+                <Label className={cn("border rounded-md p-2 text-center cursor-pointer hover:bg-muted text-xs", tipPercentage === 'round' && "bg-muted border-primary")}>
+                  <RadioGroupItem value="round" id="tip-round" className="sr-only" />
+                  Redondear
+                </Label>
+                <Label className={cn("border rounded-md p-2 text-center cursor-pointer hover:bg-muted text-xs", tipPercentage === 'custom' && "bg-muted border-primary")}>
+                  <RadioGroupItem value="custom" id="tip-custom" className="sr-only" />
+                  Otro
+                </Label>
               </RadioGroup>
-               {tipPercentage === "custom" && (
+              {tipPercentage === "custom" && (
                 <div className="flex items-center space-x-2 mt-2">
-                    <Input 
-                        type="number"
-                        className="h-8 w-24"
-                        placeholder="MXN"
-                        value={customTip || ''}
-                        onChange={(e) => setCustomTip(parseFloat(e.target.value) || 0)}
-                    />
+                  <Input
+                    type="number"
+                    className="h-8 w-24"
+                    placeholder="MXN"
+                    value={customTip || ''}
+                    onChange={(e) => setCustomTip(parseFloat(e.target.value) || 0)}
+                  />
                 </div>
-                )}
+              )}
             </div>
 
-            {/* Payment Method */}
+            {/* Método de Pago */}
             <div className="space-y-2">
-                <Label>Método de pago</Label>
-                <Select defaultValue={paymentMethod} onValueChange={setPaymentMethod}>
-                    <SelectTrigger>
-                        <SelectValue placeholder="Selecciona un método" />
-                    </SelectTrigger>
-                    <SelectContent>
-                        <SelectItem value="wallet">
-                            <div className="flex items-center gap-2">
-                                <Wallet className="h-4 w-4"/>
-                                Billetera Cositas (${currentBalance.toFixed(2)})
-                            </div>
-                        </SelectItem>
-                        <SelectItem value="card">
-                            <div className="flex items-center gap-2">
-                                <CreditCard className="h-4 w-4" />
-                                Pagar con Tarjeta
-                            </div>
-                        </SelectItem>
-                         <SelectItem value="cash">
-                            <div className="flex items-center gap-2">
-                                <DollarSign className="h-4 w-4" />
-                                Efectivo contra entrega
-                            </div>
-                        </SelectItem>
-                    </SelectContent>
-                </Select>
+              <Label>Método de pago</Label>
+              <Select defaultValue={paymentMethod} onValueChange={setPaymentMethod}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Selecciona un método" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="wallet">
+                    <div className="flex items-center gap-2">
+                      <Wallet className="h-4 w-4" />
+                      Billetera Cositas (${currentBalance.toFixed(2)})
+                    </div>
+                  </SelectItem>
+                  <SelectItem value="card">
+                    <div className="flex items-center gap-2">
+                      <CreditCard className="h-4 w-4" />
+                      Pagar con Tarjeta
+                    </div>
+                  </SelectItem>
+                  <SelectItem value="cash">
+                    <div className="flex items-center gap-2">
+                      <DollarSign className="h-4 w-4" />
+                      Efectivo contra entrega
+                    </div>
+                  </SelectItem>
+                </SelectContent>
+              </Select>
             </div>
 
-            {/* Totals */}
+            {/* Totales */}
             <div className="border-t pt-4 space-y-1 text-sm">
-                <div className="flex justify-between">
-                    <span className="text-muted-foreground">Subtotal:</span>
-                    <span>${subtotal.toFixed(2)}</span>
-                </div>
-                <div className="flex justify-between">
-                    <span className="text-muted-foreground">Propina:</span>
-                    <span>${tipAmount.toFixed(2)}</span>
-                </div>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Subtotal:</span>
+                <span>${subtotal.toFixed(2)}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Propina:</span>
+                <span>${tipAmount.toFixed(2)}</span>
+              </div>
               <div className="flex justify-between font-bold text-lg mt-2">
                 <span>Total a pagar:</span>
                 <span className="text-primary">${totalAmount.toFixed(2)}</span>
               </div>
-               {isWalletPayment && !hasSufficientBalance && (
+              {isWalletPayment && !hasSufficientBalance && (
                 <p className="text-sm text-destructive text-center pt-2">No tienes saldo suficiente en tu billetera.</p>
               )}
             </div>

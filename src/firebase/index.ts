@@ -6,7 +6,8 @@ import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
 import { getAuth, getIdToken } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore'
 
-// IMPORTANT: DO NOT MODIFY THIS FUNCTION
+// IMPORTANTE: NO MODIFICAR ESTA FUNCIÓN
+// Inicializa la aplicación de Firebase. Intenta usar la configuración automática, y si falla, usa la configuración explícita.
 export function initializeFirebase() {
   if (!getApps().length) {
     let firebaseApp;
@@ -23,9 +24,11 @@ export function initializeFirebase() {
   return getSdks(getApp());
 }
 
+// Obtiene las instancias de los SDKs de Firebase (Auth, Firestore)
 export function getSdks(firebaseApp: FirebaseApp) {
   const auth = getAuth(firebaseApp);
 
+  // Sincroniza el token de autenticación con una cookie para el manejo de sesiones
   if (typeof window !== 'undefined') {
     auth.onAuthStateChanged(async (user) => {
       if (user) {

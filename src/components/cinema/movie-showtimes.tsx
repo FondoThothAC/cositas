@@ -24,8 +24,8 @@ export function MovieShowtimes({ showtimes, seller }: MovieShowtimesProps) {
 
     const handlePurchaseClick = (e: React.MouseEvent) => {
         if (!user) {
-        e.preventDefault();
-        router.push('/login');
+            e.preventDefault();
+            router.push('/login');
         }
     }
 
@@ -37,13 +37,13 @@ export function MovieShowtimes({ showtimes, seller }: MovieShowtimesProps) {
             </div>
         );
     }
-    
+
     return (
         <div className="space-y-8">
             {showtimes.map((movie) => (
                 <Card key={movie.id} className="overflow-hidden md:flex">
                     <div className="md:w-1/3 flex-shrink-0">
-                        <Image 
+                        <Image
                             src={movie.posterUrl}
                             alt={`Póster de ${movie.title}`}
                             width={400}
@@ -73,9 +73,9 @@ export function MovieShowtimes({ showtimes, seller }: MovieShowtimesProps) {
                                         concepto={`Boleto para ${movie.title} a las ${showtime.time}`}
                                         imageUrl={movie.posterUrl}
                                     >
-                                        <Button 
-                                            variant={showtime.isAvailable ? "outline" : "secondary"} 
-                                            disabled={!showtime.isAvailable} 
+                                        <Button
+                                            variant={showtime.isAvailable ? "outline" : "secondary"}
+                                            disabled={!showtime.isAvailable}
                                             className="flex flex-col h-auto p-2"
                                             onClick={handlePurchaseClick}
                                         >

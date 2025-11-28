@@ -1,8 +1,9 @@
-import type {Config} from 'tailwindcss';
+import type { Config } from 'tailwindcss';
 
 export default {
-  darkMode: ['class'],
+  darkMode: ['class'], // Habilita el modo oscuro basado en una clase CSS
   content: [
+    // Rutas donde Tailwind buscará clases para generar estilos
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
@@ -10,6 +11,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
+        // Fuentes personalizadas
         body: ['Inter', 'sans-serif'],
         headline: ['Inter', 'sans-serif'],
         code: ['monospace'],

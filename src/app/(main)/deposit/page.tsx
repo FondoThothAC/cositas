@@ -30,7 +30,7 @@ export default function DepositPage() {
           </CardTitle>
           <CardDescription>Añade saldo a tu billetera de Cositas para empezar a comprar.</CardDescription>
         </CardHeader>
-        
+
         {!showPaymentForm ? (
           <form onSubmit={handleAmountSubmit}>
             <CardContent className="space-y-4">
@@ -45,7 +45,7 @@ export default function DepositPage() {
                     className="pl-7 text-2xl h-14 font-bold"
                     value={amount || ''}
                     onChange={(e) => setAmount(parseFloat(e.target.value))}
-                    min="10" // Example minimum deposit
+                    min="10" // Depósito mínimo de ejemplo
                     step="0.01"
                     required
                   />

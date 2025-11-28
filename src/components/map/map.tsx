@@ -20,14 +20,14 @@ export default function Map({ sellers }: MapProps) {
   useEffect(() => {
     // Inicializar el mapa solo una vez
     if (mapContainerRef.current && !mapInstanceRef.current) {
-        
+
       (async () => {
-          delete (L.Icon.Default.prototype as any)._getIconUrl;
-          L.Icon.Default.mergeOptions({
-            iconRetinaUrl: (await import('leaflet/dist/images/marker-icon-2x.png')).default.src,
-            iconUrl: (await import('leaflet/dist/images/marker-icon.png')).default.src,
-            shadowUrl: (await import('leaflet/dist/images/marker-shadow.png')).default.src,
-          });
+        delete (L.Icon.Default.prototype as any)._getIconUrl;
+        L.Icon.Default.mergeOptions({
+          iconRetinaUrl: (await import('leaflet/dist/images/marker-icon-2x.png')).default.src,
+          iconUrl: (await import('leaflet/dist/images/marker-icon.png')).default.src,
+          shadowUrl: (await import('leaflet/dist/images/marker-shadow.png')).default.src,
+        });
       })();
 
       const initialPosition: [number, number] = [29.0729, -110.9559];
@@ -59,16 +59,16 @@ export default function Map({ sellers }: MapProps) {
     // 2. Añadir nuevos marcadores basados en los sellers filtrados
     const initialPosition: [number, number] = [29.0729, -110.9559];
     sellers.forEach((seller) => {
-        const position: [number, number] = [
-            initialPosition[0] + (Math.random() - 0.5) * 0.1,
-            initialPosition[1] + (Math.random() - 0.5) * 0.1,
-        ];
+      const position: [number, number] = [
+        initialPosition[0] + (Math.random() - 0.5) * 0.1,
+        initialPosition[1] + (Math.random() - 0.5) * 0.1,
+      ];
 
-        const estadoColor = seller.status === 'abierto' ? '#2ecc71' : '#95a5a6';
+      const estadoColor = seller.status === 'abierto' ? '#2ecc71' : '#95a5a6';
 
-        const customIcon = L.divIcon({
-          className: '', 
-          html: `
+      const customIcon = L.divIcon({
+        className: '',
+        html: `
             <div style="position: relative; width: 44px; height: 44px; transition: transform 0.2s ease-in-out;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
               <a href="/${seller.id}">
                 <img src="${seller.logoUrl}" alt="${seller.name}" style="width: 100%; height: 100%; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3); object-fit: cover; background-color: #eee;">
@@ -76,18 +76,18 @@ export default function Map({ sellers }: MapProps) {
               </a>
             </div>
           `,
-          iconSize: [44, 44],
-          iconAnchor: [22, 44],
-        });
-        
-        const popupContent = `<b><a href="/${seller.id}">${seller.name}</a></b><br>${seller.tagline}`;
-
-        const marker = L.marker(position, { icon: customIcon })
-          .addTo(map)
-          .bindPopup(popupContent);
-        
-        markersRef.current.push(marker);
+        iconSize: [44, 44],
+        iconAnchor: [22, 44],
       });
+
+      const popupContent = `<b><a href="/${seller.id}">${seller.name}</a></b><br>${seller.tagline}`;
+
+      const marker = L.marker(position, { icon: customIcon })
+        .addTo(map)
+        .bindPopup(popupContent);
+
+      markersRef.current.push(marker);
+    });
   }, [sellers]); // Re-ejecutar este efecto cuando la lista de sellers cambie
 
 

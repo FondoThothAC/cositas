@@ -59,54 +59,54 @@ export function SignupForm() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
-    
+
     try {
-        const userCredential = await createUserWithEmailAndPassword(auth, values.email, values.password);
-        const user = userCredential.user;
+      const userCredential = await createUserWithEmailAndPassword(auth, values.email, values.password);
+      const user = userCredential.user;
 
-        const userRef = doc(firestore, "usuarios", user.uid);
-        const newUserProfile = {
-            uid: user.uid,
-            nombre_responsable: values.nombre,
-            curp_responsable: values.curp.toUpperCase(),
-            email: values.email,
-            telefono: "", // This can be collected in a later step
-            tipo_usuario: "comprador", // Default role
-            fecha_registro: serverTimestamp(),
-            activo: true,
-            saldo_mxn: 200, // Start with 200 balance
-        };
+      const userRef = doc(firestore, "usuarios", user.uid);
+      const newUserProfile = {
+        uid: user.uid,
+        nombre_responsable: values.nombre,
+        curp_responsable: values.curp.toUpperCase(),
+        email: values.email,
+        telefono: "", // Esto se puede recolectar en un paso posterior
+        tipo_usuario: "comprador", // Rol por defecto
+        fecha_registro: serverTimestamp(),
+        activo: true,
+        saldo_mxn: 200, // Comenzar con 200 de saldo
+      };
 
-        await setDoc(userRef, newUserProfile);
+      await setDoc(userRef, newUserProfile);
 
-        toast({
-            title: "¡Cuenta Creada!",
-            description: "Tu perfil ha sido creado. Hemos añadido $200 MXN a tu billetera. Serás redirigido para iniciar sesión.",
-        });
-        
-        setTimeout(() => {
-          router.push("/login");
-        }, 2000);
+      toast({
+        title: "¡Cuenta Creada!",
+        description: "Tu perfil ha sido creado. Hemos añadido $200 MXN a tu billetera. Serás redirigido para iniciar sesión.",
+      });
+
+      setTimeout(() => {
+        router.push("/login");
+      }, 2000);
 
     } catch (error: any) {
-        let description = "Ocurrió un error inesperado. Por favor, intenta de nuevo.";
-        if (error.code === 'auth/email-already-in-use') {
-            description = "Este correo electrónico ya está registrado. Por favor, inicia sesión.";
-        }
-        
-        toast({
-            variant: "destructive",
-            title: "Error en el registro",
-            description: description,
-        });
+      let description = "Ocurrió un error inesperado. Por favor, intenta de nuevo.";
+      if (error.code === 'auth/email-already-in-use') {
+        description = "Este correo electrónico ya está registrado. Por favor, inicia sesión.";
+      }
 
-        // If it was a setDoc permission error
-        if (error instanceof FirestorePermissionError) {
-             errorEmitter.emit('permission-error', error);
-        }
+      toast({
+        variant: "destructive",
+        title: "Error en el registro",
+        description: description,
+      });
+
+      // Si fue un error de permisos de setDoc
+      if (error instanceof FirestorePermissionError) {
+        errorEmitter.emit('permission-error', error);
+      }
 
     } finally {
-        setIsLoading(false);
+      setIsLoading(false);
     }
   }
 
