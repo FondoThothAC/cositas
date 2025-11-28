@@ -1,0 +1,155 @@
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Controls access to user profiles.
+     * @path /usuarios/{userId}
+     * @allow (create) User with UID 'user123' can create their own profile if request.auth.uid == 'user123'.
+     * @allow (get, update, delete) User with UID 'user123' can read/update/delete their own profile if request.auth.uid == 'user123'.
+     * @deny (create) User with UID 'user456' cannot create a profile with ID 'user123'.
+     * @deny (get, update, delete) User with UID 'user456' cannot read/update/delete profile 'user123'.
+     * @principle Enforces document ownership for all operations.
+     */
+    match /usuarios/{userId} {
+      function isOwner(userId) {
+        return request.auth != null && request.auth.uid == userId;
+      }
+
+      allow get: if isOwner(userId);
+      allow list: if false; // Listing users is not permitted
+
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId);
+      allow delete: if isOwner(userId);
+      
+      /**
+       * @description Controls access to a seller's products.
+       * @path /usuarios/{userId}/productos/{productoId}
+       * @allow (get, list) Anyone can read a seller's products.
+       * @allow (create, update, delete) The owner can manage their own products.
+       * @principle Public read access for products, owner-only writes.
+       */
+      match /productos/{productoId} {
+        allow get, list: if true;
+        allow create, update, delete: if isOwner(userId);
+      }
+    }
+
+    /**
+     * @description Controls access to transaction records.
+     * @path /transacciones/{transaccionId}
+     * @allow (create) User can create a transaction as either buyer or seller.
+     * @allow (get) Users involved in a transaction (buyer or seller) can read it.
+     * @allow (update, delete) No one can update or delete a transaction.
+     * @deny (get) User not involved cannot read the transaction.
+     * @principle Limits access to involved parties (buyer/seller).
+     */
+    match /transacciones/{transaccionId} {
+      function isBuyerOrSeller(id_comprador, id_vendedor) {
+        return request.auth != null && (request.auth.uid == id_comprador || request.auth.uid == id_vendedor);
+      }
+
+      allow get: if isBuyerOrSeller(resource.data.id_comprador, resource.data.id_vendedor);
+      allow list: if false;
+
+      allow create: if request.auth != null && (request.auth.uid == request.resource.data.id_comprador || request.auth.uid == request.resource.data.id_vendedor);
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Controls access to unique identifiers (CURP, phone).
+     * @path /identificadores_unicos/{identificadorId}
+     * @allow (create) Only the owner can create a new unique identifier entry.
+     * @allow (get) Only the owner can get their identifier.
+     * @deny (update, delete) No one can update or delete a unique identifier entry.
+     * @principle Ensures the uniqueness of user identifiers.
+     */
+    match /identificadores_unicos/{identificadorId} {
+      allow get: if request.auth != null && identificadorId == request.auth.uid;
+      allow list: if false;
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Controls access to stories.
+     * @path /historias/{historiaId}
+     * @allow (get, list) Anyone can read stories.
+     * @allow (create) The owner can create their own story.
+     * @allow (update, delete) The owner can update/delete their own story.
+     * @principle Allows public read access with owner-only writes.
+     */
+    match /historias/{historiaId} {
+        function isOwner() {
+            return request.auth != null && request.auth.uid == resource.data.id_vendedor;
+        }
+
+        allow get, list: if true;
+        allow create: if request.auth != null && request.auth.uid == request.resource.data.id_vendedor;
+        allow update: if isOwner();
+        allow delete: if isOwner();
+    }
+
+    /**
+     * @description Controls access to orders.
+     * @path /pedidos/{pedidoId}
+     * @allow (get, list) Anyone can read orders.
+     * @allow (create, update, delete) No one can create, update, or delete an order.
+     * @principle Read-only access to order data.
+     */
+    match /pedidos/{pedidoId} {
+      allow get, list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Controls access to chat rooms.
+     * @path /chats/{chatId}
+     * @allow (get, list) Users participating in the chat can read it.
+     * @allow (create) Users participating in the chat can create it.
+     * @allow (update, delete) No one can update or delete a chat room.
+     * @principle Restricts access to chat participants.
+     */
+    match /chats/{chatId} {
+        function isParticipant(userId) {
+            return request.auth != null && request.resource.data.participantes.hasAny([userId]);
+        }
+
+        function existingIsParticipant(userId) {
+            return request.auth != null && resource.data.participantes.hasAny([userId]);
+        }
+
+        allow get, list: if existingIsParticipant(request.auth.uid);
+
+        allow create: if request.auth != null && request.resource.data.participantes.hasAny([request.auth.uid]);
+
+        allow update: if false;
+        allow delete: if false;
+
+        /**
+         * @description Controls access to messages within a chat room.
+         * @path /chats/{chatId}/mensajes/{mensajeId}
+         * @allow (get, list) Users participating in the chat can read messages.
+         * @allow (create) Only a participant can create a message.
+         * @allow (update, delete) No one can update or delete a message.
+         * @principle Limits access to chat participants for messaging.
+         */
+        match /mensajes/{mensajeId} {
+            function isParticipantOfChat(chatId) {
+                return get(/databases/$(database)/documents/chats/$(chatId)).data.participantes.hasAny([request.auth.uid]);
+            }
+
+            allow get, list: if isParticipantOfChat(chatId);
+            allow create: if request.auth != null && request.auth.uid == request.resource.data.id_emisor && isParticipantOfChat(chatId);
+            allow update: if false;
+            allow delete: if false;
+        }
+    }
+  }
+}

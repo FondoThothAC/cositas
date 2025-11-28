@@ -1,0 +1,40 @@
+{
+  "placeholderImages": [
+    {
+      "id": "prod1",
+      "description": "Artisanal woven basket",
+      "imageUrl": "https://images.unsplash.com/photo-1626037235530-fe56de7d6459?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3b3ZlbiUyMGJhc2tldHxlbnwwfHx8fDE3NTkzNTk4MzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woven basket"
+    },
+    {
+      "id": "prod2",
+      "description": "Hand-painted ceramic plate",
+      "imageUrl": "https://images.unsplash.com/photo-1670843840695-be4ce9626145?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjZXJhbWljJTIwcGxhdGV8ZW58MHx8fHwxNzU5MzgyNDY0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ceramic plate"
+    },
+    {
+      "id": "prod3",
+      "description": "Embroidered cushion cover",
+      "imageUrl": "https://images.unsplash.com/photo-1570786240066-c0d753711cfe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjdXNoaW9uJTIwY292ZXJ8ZW58MHx8fHwxNzU5MzgyNDY0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cushion cover"
+    },
+    {
+      "id": "prod4",
+      "description": "Silver filigree earrings",
+      "imageUrl": "https://images.unsplash.com/photo-1716461534906-d31a17008801?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzaWx2ZXIlMjBlYXJyaW5nc3xlbnwwfHx8fDE3NTkzODI0NjR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "silver earrings"
+    },
+    {
+      "id": "prod5",
+      "description": "Leather-bound journal",
+      "imageUrl": "https://images.unsplash.com/photo-1596797639370-96abbfe337ef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxsZWF0aGVyJTIwam91cm5hbHxlbnwwfHx8fDE3NTkzMDUxMjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "leather journal"
+    },
+    {
+      "id": "prod6",
+      "description": "Spiced honey jar",
+      "imageUrl": "https://images.unsplash.com/photo-1587049352824-f7e128d4ebe5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxob25leSUyMGphcnxlbnwwfHx8fDE3NTkzNzM0MTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "honey jar"
+    }
+  ]
+}

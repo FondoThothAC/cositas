@@ -1,0 +1,480 @@
+
+{
+  "entities": {
+    "Usuario": {
+      "title": "Usuario",
+      "description": "Representa un usuario de la aplicación Cositas, ya sea comprador o vendedor.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "El UID de Firebase Auth del usuario."
+        },
+        "curp_responsable": {
+          "type": "string",
+          "description": "CURP del individuo responsable de la cuenta."
+        },
+        "nombre_responsable": {
+          "type": "string",
+          "description": "Nombre completo del responsable."
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "telefono": {
+          "type": "string"
+        },
+        "tipo_usuario": {
+          "type": "string",
+          "enum": [
+            "comprador",
+            "vendedor",
+            "admin"
+          ]
+        },
+        "fecha_registro": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "activo": {
+          "type": "boolean"
+        },
+        "nombre_negocio": {
+          "type": "string",
+          "description": "Nombre público del negocio."
+        },
+        "descripcion_corta": {
+          "type": "string",
+          "description": "Un eslogan o descripción breve."
+        },
+        "giro": {
+          "type": "string",
+          "description": "Categoría del negocio (ej. Puesto de comida)."
+        },
+        "foto_perfil_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "foto_portada_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "estado_operativo": {
+          "type": "string",
+          "enum": [
+            "abierto",
+            "cerrado"
+          ]
+        },
+        "ubicacion": {
+          "type": "object",
+          "properties": {
+            "latitude": {
+              "type": "number"
+            },
+            "longitude": {
+              "type": "number"
+            }
+          }
+        },
+        "horario_operacion": {
+          "type": "object",
+          "properties": {
+            "lunes": {
+              "type": "string"
+            },
+            "martes": {
+              "type": "string"
+            },
+            "miercoles": {
+              "type": "string"
+            },
+            "jueves": {
+              "type": "string"
+            },
+            "viernes": {
+              "type": "string"
+            },
+            "sabado": {
+              "type": "string"
+            },
+            "domingo": {
+              "type": "string"
+            }
+          }
+        },
+        "saldo_mxn": {
+          "type": "number"
+        },
+        "cuenta_clabe": {
+          "type": "string",
+          "description": "CLABE interbancaria para retiros."
+        },
+        "ofrece_envio": {
+          "type": "boolean"
+        },
+        "config_envio": {
+          "type": "object",
+          "properties": {
+            "tipo": {
+              "type": "string",
+              "enum": [
+                "local_vendedor",
+                "tercerizado",
+                "recoleccion_tienda"
+              ]
+            },
+            "costo_base": {
+              "type": "number"
+            },
+            "distancia_max_km": {
+              "type": "number"
+            },
+            "descripcion": {
+              "type": "string"
+            }
+          }
+        },
+        "seguidores_conteo": {
+          "type": "number"
+        },
+        "calificacion_promedio": {
+          "type": "number"
+        },
+        "total_calificaciones": {
+          "type": "number"
+        },
+        "terminos_busqueda": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Array de palabras clave en minúsculas para búsquedas rápidas."
+        },
+        "fotos_personales": {
+            "type": "array",
+            "items": { "type": "string", "format": "uri" },
+            "description": "Array de URLs de imágenes personales (máximo 10)."
+        }
+      },
+      "required": [
+        "uid",
+        "curp_responsable",
+        "email",
+        "telefono",
+        "tipo_usuario",
+        "fecha_registro",
+        "activo",
+        "saldo_mxn"
+      ]
+    },
+    "Producto": {
+      "title": "Producto",
+      "description": "Representa un producto o servicio vendido por un usuario.",
+      "type": "object",
+      "properties": {
+        "id_vendedor": { "type": "string" },
+        "nombre": { "type": "string" },
+        "precio": { "type": "number" },
+        "stock": { "type": "number" },
+        "imageUrl": { "type": "string", "format": "uri" },
+        "status": {
+          "type": "string",
+          "enum": ["active", "inactive"]
+        }
+      },
+      "required": ["id_vendedor", "nombre", "precio", "stock", "status"]
+    },
+    "Transaccion": {
+      "title": "Transaccion",
+      "description": "Representa una transacción financiera entre un comprador y un vendedor.",
+      "type": "object",
+      "properties": {
+        "id_comprador": {
+          "type": "string"
+        },
+        "id_vendedor": {
+          "type": "string"
+        },
+        "monto": {
+          "type": "number"
+        },
+        "codigo_producto": {
+          "type": "string"
+        },
+        "concepto": {
+          "type": "string"
+        },
+        "fecha": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "estado": {
+          "type": "string",
+          "enum": [
+            "completada",
+            "fallida",
+            "pendiente"
+          ]
+        },
+        "hash_offline": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id_comprador",
+        "id_vendedor",
+        "monto",
+        "fecha",
+        "estado"
+      ]
+    },
+    "IdentificadorUnico": {
+      "title": "IdentificadorUnico",
+      "description": "Asegura que los identificadores como CURP y teléfono sean únicos.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "uid"
+      ]
+    },
+    "Historia": {
+      "title": "Historia",
+      "description": "Una publicación temporal de un vendedor, como una oferta o anuncio. Puede ser una imagen con texto o solo texto con un fondo de color.",
+      "type": "object",
+      "properties": {
+        "id_vendedor": {
+          "type": "string"
+        },
+        "nombre_vendedor": {
+          "type": "string"
+        },
+        "url_contenido": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL a la imagen o video. Opcional si es una historia de solo texto."
+        },
+        "texto": {
+          "type": "string",
+          "description": "El texto de la historia."
+        },
+        "color_fondo": {
+          "type": "string",
+          "description": "Código de color hexadecimal (ej. '#FFFFFF') para el fondo de las historias de solo texto."
+        },
+        "tipo": {
+          "type": "string",
+          "enum": [
+            "oferta",
+            "anuncio",
+            "referido",
+            "texto"
+          ]
+        },
+        "fecha_creacion": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "fecha_expiracion": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id_vendedor",
+        "nombre_vendedor",
+        "tipo",
+        "fecha_creacion",
+        "fecha_expiracion"
+      ]
+    },
+    "Pedido": {
+      "title": "Pedido",
+      "description": "Representa un pedido para envío o recolección.",
+      "type": "object",
+      "properties": {
+        "id_transaccion": {
+          "type": "string"
+        },
+        "id_comprador": {
+          "type": "string"
+        },
+        "id_vendedor": {
+          "type": "string"
+        },
+        "productos": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "direccion_envio": {
+          "type": "object",
+          "properties": {
+            "calle": {
+              "type": "string"
+            },
+            "numero": {
+              "type": "string"
+            },
+            "colonia": {
+              "type": "string"
+            },
+            "codigo_postal": {
+              "type": "string"
+            }
+          }
+        },
+        "costo_envio": {
+          "type": "number"
+        },
+        "tipo_envio": {
+          "type": "string",
+          "enum": [
+            "local_vendedor",
+            "tercerizado",
+            "recoleccion_tienda"
+          ]
+        },
+        "estado_envio": {
+          "type": "string",
+          "enum": [
+            "pendiente",
+            "preparando",
+            "en_camino",
+            "entregado",
+            "cancelado"
+          ]
+        }
+      },
+      "required": [
+        "id_transaccion",
+        "id_comprador",
+        "id_vendedor",
+        "productos",
+        "tipo_envio",
+        "estado_envio"
+      ]
+    },
+    "Chat": {
+        "title": "Chat",
+        "description": "Una sala de chat entre dos usuarios.",
+        "type": "object",
+        "properties": {
+            "participantes": { 
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Array con los UIDs de los dos participantes."
+            },
+            "nombre_participante": { 
+              "type": "string",
+              "description": "El nombre del otro participante en el chat (para mostrar en la lista)."
+            },
+            "foto_perfil_url": {
+              "type": "string",
+              "format": "uri",
+              "description": "La URL de la foto de perfil del otro participante."
+            },
+            "ultimo_mensaje_texto": { 
+              "type": "string",
+              "description": "El contenido del último mensaje para vista previa."
+            },
+            "ultimo_mensaje_fecha": { 
+              "type": "string", 
+              "format": "date-time",
+              "description": "Timestamp del último mensaje para ordenar la lista de chats."
+            }
+        },
+        "required": ["participantes", "ultimo_mensaje_fecha"]
+    },
+    "Mensaje": {
+        "title": "Mensaje",
+        "description": "Un mensaje individual dentro de un chat.",
+        "type": "object",
+        "properties": {
+            "id_emisor": { "type": "string" },
+            "texto": { "type": "string" },
+            "fecha": { "type": "string", "format": "date-time" }
+        },
+        "required": ["id_emisor", "texto", "fecha"]
+    },
+    "Boleto": {
+        "title": "Boleto",
+        "description": "Representa un boleto para un evento, como una función de cine o un partido.",
+        "type": "object",
+        "properties": {
+            "id_usuario": { "type": "string" },
+            "id_evento": { "type": "string" },
+            "id_vendedor": { "type": "string" },
+            "asiento": { "type": "string", "description": "Ej. 'Fila G, Asiento 12'" },
+            "qr_code": { "type": "string", "description": "Contenido del código QR para validación." },
+            "fecha_compra": { "type": "string", "format": "date-time" },
+            "usado": { "type": "boolean", "default": false }
+        },
+        "required": ["id_usuario", "id_evento", "id_vendedor", "asiento", "qr_code"]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "phone"
+    ]
+  },
+  "firestore": {
+    "/usuarios/{userId}": {
+      "schema": {
+        "$ref": "#/entities/Usuario"
+      },
+      "description": "Almacena los perfiles completos de los usuarios.",
+      "subcollections": {
+        "productos": {
+          "schema": { "$ref": "#/entities/Producto" },
+          "description": "Contiene los productos de un vendedor."
+        }
+      }
+    },
+    "/transacciones/{transaccionId}": {
+      "schema": {
+        "$ref": "#/entities/Transaccion"
+      },
+      "description": "Almacena un registro de todas las transacciones."
+    },
+    "/identificadores_unicos/{identificadorId}": {
+      "schema": {
+        "$ref": "#/entities/IdentificadorUnico"
+      },
+      "description": "Garantiza la unicidad de CURPs y teléfonos. El ID es el CURP o teléfono."
+    },
+    "/historias/{historiaId}": {
+      "schema": {
+        "$ref": "#/entities/Historia"
+      },
+      "description": "Almacena las historias o promociones de los vendedores."
+    },
+    "/pedidos/{pedidoId}": {
+      "schema": {
+        "$ref": "#/entities/Pedido"
+      },
+      "description": "Almacena los detalles de los pedidos para envío o recolección."
+    },
+    "/chats/{chatId}": {
+      "schema": {
+        "$ref": "#/entities/Chat"
+      },
+      "description": "Almacena las salas de chat. El ID es uid1_uid2.",
+      "subcollections": {
+        "mensajes": {
+          "schema": { "$ref": "#/entities/Mensaje" },
+          "description": "Contiene los mensajes de una sala de chat."
+        }
+      }
+    },
+    "/boletos/{boletoId}": {
+        "schema": { "$ref": "#/entities/Boleto" },
+        "description": "Almacena los boletos comprados por los usuarios para eventos."
+    }
+  }
+}

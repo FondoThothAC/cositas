@@ -1,0 +1,9 @@
+/* Todos los estilos se movieron en línea al componente map.tsx para evitar conflictos de especificidad de CSS con Leaflet. */
+
+/* Oculta la flecha del popup por defecto de Leaflet */
+.leaflet-popup-tip-container {
+    display: none;
+}
+.leaflet-popup-content-wrapper {
+    border-radius: 8px;
+}
